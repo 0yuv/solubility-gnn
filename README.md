@@ -48,6 +48,15 @@ data/            ESOL CSV (downloaded)
 - `make test` runs the eleven-test suite: data split invariants, scaffold-leak
   audit, graph construction, and a GIN forward pass.
 
+## Prior art and what is not new
+
+GIN (Xu et al., 2019) and graph-based solubility prediction are established. The
+Morgan-fingerprint random forest baseline is the standard cheap comparison, and
+scaffold splits (Bemis-Murcko) are the standard honesty check. The contribution of
+this repository is a compact, fully reproducible comparison on ESOL with a
+y-randomization control; it makes no claim to a new architecture or a new result
+on the method.
+
 ## Limits
 
 Research demonstration only. Not for drug discovery, dosing, or safety decisions.
