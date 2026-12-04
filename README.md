@@ -57,6 +57,25 @@ this repository is a compact, fully reproducible comparison on ESOL with a
 y-randomization control; it makes no claim to a new architecture or a new result
 on the method.
 
+## Why this matters, in plain terms
+
+Whether a drug dissolves in water is one of the first things that decides if it can
+work as a pill. Measuring it in a lab is slow, so chemists try to predict it from
+the molecule's structure instead.
+
+This project compares two ways to make that prediction: a traditional method that
+looks at fragments of the molecule, and a newer method that treats the molecule as a
+graph of connected atoms. On the standard small benchmark the graph method is
+clearly better, cutting the typical error by about forty percent.
+
+The careful part is the testing. Molecules that are near copies of the training set
+are deliberately kept in a different bucket, so the score reflects new kinds of
+molecule rather than memorised ones. A separate shuffle test confirms the pipeline
+is not accidentally leaking the answer.
+
+What it does not do: one small benchmark is not proof of anything in real chemistry,
+and this must never be used for drug decisions.
+
 ## Limits
 
 Research demonstration only. Not for drug discovery, dosing, or safety decisions.
