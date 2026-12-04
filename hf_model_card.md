@@ -18,15 +18,15 @@ safety decisions.**
 
 ## Results
 
-Murcko scaffold split, test set of 113 molecules, three seeds (mean ± std):
+Murcko scaffold split, test set of 113 molecules, five seeds (mean ± std):
 
 | Model | Test RMSE | Test MAE | Test R² |
 |---|---|---|---|
-| Morgan fingerprint + RandomForest | 1.644 ± 0.084 | 1.268 ± 0.041 | 0.37 |
-| **GIN (this model)** | **0.945 ± 0.069** | **0.719 ± 0.050** | **0.794 ± 0.032** |
+| Morgan fingerprint + RandomForest | 1.603 ± 0.082 | 1.240 ± 0.048 | 0.395 |
+| **GIN (this model)** | **0.909 ± 0.069** | **0.700 ± 0.045** | **0.806 ± 0.031** |
 
-A y-randomization control (shuffled labels) gives test RMSE 2.184, far worse than
-the real 0.945, which shows the pipeline is not leaking.
+A y-randomization control (shuffled labels) gives test RMSE 2.18, far worse than
+the real 0.91, which shows the pipeline is not leaking.
 
 ## Architecture
 

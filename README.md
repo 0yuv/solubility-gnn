@@ -7,15 +7,16 @@ ESOL dataset, under a scaffold split that holds out whole molecular scaffolds.
 
 ## Results
 
-Test set, scaffold split, three seeds (mean ± std):
+Test set, scaffold split, five seeds (mean ± std):
 
 | Model | RMSE | MAE | R² |
 |---|---|---|---|
-| Morgan fingerprint + RandomForest | 1.644 ± 0.084 | 1.268 ± 0.041 | 0.37 |
-| GIN graph network | **0.945 ± 0.069** | **0.719 ± 0.050** | **0.794 ± 0.032** |
+| Morgan fingerprint + RandomForest | 1.603 ± 0.082 | 1.240 ± 0.048 | 0.395 ± 0.110 |
+| GIN graph network | **0.909 ± 0.069** | **0.700 ± 0.045** | **0.806 ± 0.031** |
 
-A y-randomization control (labels shuffled) gives test RMSE 2.184, far worse
-than the real 0.945. The pipeline is not leaking.
+The GIN cuts test RMSE by 0.69 log units against the fingerprint baseline. A
+y-randomization control (labels shuffled) gives test RMSE 2.18, far worse than the
+real 0.91. The pipeline is not leaking.
 
 ## Reproduce
 
@@ -41,8 +42,11 @@ data/            ESOL CSV (downloaded)
 
 - Dataset: ESOL (Delaney), 1,128 molecules, log molar solubility.
 - Split: Murcko scaffold, ~80/10/10 (902/113/113 at seed 0), zero shared
-  scaffolds between splits (asserted).
+  scaffolds between splits (asserted by a test).
 - Test sets are 113 molecules, so the spread across seeds is part of the claim.
+  Results are mean ± std over five seeds.
+- `make test` runs the eleven-test suite: data split invariants, scaffold-leak
+  audit, graph construction, and a GIN forward pass.
 
 ## Limits
 

@@ -47,7 +47,7 @@ def _one_hot(value, choices):
 # aromatic (1) = 28.
 FEAT_DIM = len(ATOM_TYPES) + 6 + len(FORMAL) + len(HYBRID) + 1 + 1
 
-SEEDS = [0, 1, 2]
+SEEDS = [0, 1, 2, 3, 4]
 EPOCHS = 200
 BATCH = 32
 LR = 1e-3

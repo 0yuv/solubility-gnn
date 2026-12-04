@@ -23,7 +23,7 @@ from data import load, scaffold_split  # noqa: E402
 
 RADIUS = 2
 NBITS = 2048
-SEEDS = [0, 1, 2]
+SEEDS = [0, 1, 2, 3, 4]
 
 
 def featurize(smiles: list[str], radius: int = RADIUS, nbits: int = NBITS):
