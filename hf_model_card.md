@@ -55,5 +55,6 @@ number: log10 molar solubility.
 
 ## Provenance
 
-Every number above came from a recorded run. The full record (commands, seeds,
-raw outputs) is in the project vault.
+Every number above came from a recorded run: fixed seeds, pinned environment,
+one-command reproduction. Training code and full results:
+https://github.com/0yuv/solubility-gnn

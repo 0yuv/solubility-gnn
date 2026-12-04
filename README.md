@@ -21,9 +21,9 @@ than the real 0.945. The pipeline is not leaking.
 
 ```
 pip install -r requirements.txt
-python src/data.py        # audit + split check
-python src/baseline.py    # B-1 fingerprint baseline
-python src/gin.py         # B-2 GIN + B-3 y-randomization
+python src/data.py        # data audit + scaffold split check
+python src/baseline.py    # Morgan fingerprint + random forest baseline
+python src/gin.py         # GIN model + y-randomization control
 ```
 
 The dataset downloads on first use and its sha256 is recorded in the audit.
