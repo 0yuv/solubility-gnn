@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
-data/
+data/*
+!data/delaney-processed.csv
 *.sqlite
 *.part
 target/
